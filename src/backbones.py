@@ -3,7 +3,9 @@
 `transformer` is the causal baseline. `looped` reuses one block for several
 passes. `moe` keeps that attention block and replaces the feed-forward layer
 with a top-k mixture of experts. `ssm` is a Llama-style block: RMSNorm and
-SwiGLU around a causal selective state-space mixer.
+SwiGLU around a causal selective state-space mixer. `stdeform` is not a
+temporal stack: it replaces the whole predictor with a deformable loop and
+a hash-grid decoder.
 """
 
 import torch
@@ -12,7 +14,33 @@ import torch.nn.functional as F
 
 from src.model import MultiHeadAttentionRope, TemporalBlock
 
-BACKBONES = ("transformer", "looped", "moe", "ssm")
+BACKBONES = (
+    "transformer",
+    "looped",
+    "moe",
+    "ssm",
+    "stdeform",
+    "st_noexpert",
+    "st_noloop",
+    "st_unetr",
+    "st_conv",
+    "hashdec",
+    "hashdec2",
+    "hashdec1",
+    "loophash",
+    "enc2d",
+    "encpatch",
+    "enc2d1d",
+    "hash_l3",
+    "hash_l5",
+    "hash_t14",
+    "hash_w256",
+    "hash_b2",
+    "hash_b8",
+    "hash_p2",
+    "def_spatial",
+    "def_st",
+)
 
 
 class _Stack(nn.Module):
@@ -53,10 +81,12 @@ class LoopedTransformer(_Stack):
         self.norm = nn.LayerNorm(embed_dim)
 
     def forward(self, tokens, attn_mask):
+        hidden = tokens
         for loop in range(self.n_loops):
-            tokens = self.block(tokens + self.loop_embed[loop], attn_mask)
+            # Add the original tokens back so repeated passes keep the observed frames.
+            hidden = self.block(hidden + self.loop_embed[loop], attn_mask) + tokens
         self._aux = tokens.new_zeros(())
-        return self.norm(tokens)
+        return self.norm(hidden)
 
 
 class _Expert(nn.Module):
@@ -242,4 +272,24 @@ def build_temporal(backbone, embed_dim, num_heads, num_layers, dropout, max_cont
         return MoETransformer(embed_dim, num_heads, num_layers, dropout, max_context)
     if backbone == "ssm":
         return LlamaSSMStack(embed_dim, num_heads, num_layers, dropout, max_context)
+    if backbone in (
+        "stdeform",
+        "st_noexpert",
+        "st_noloop",
+        "st_unetr",
+        "st_conv",
+        "enc2d",
+        "encpatch",
+        "enc2d1d",
+        "hash_l3",
+        "hash_l5",
+        "hash_t14",
+        "hash_w256",
+        "hash_b2",
+        "hash_b8",
+        "hash_p2",
+        "def_spatial",
+        "def_st",
+    ):
+        raise ValueError(f"{backbone} replaces the whole predictor, not only the temporal stack.")
     raise ValueError(f"Unknown backbone {backbone!r}. Choose one of {BACKBONES}.")

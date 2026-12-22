@@ -62,6 +62,15 @@ def _teacher_forcing(epoch):
     return 0.0
 
 
+def _solver_context_prob(epoch):
+    """Chance that the predictor is conditioned on a reconstruction, not the refiner.
+
+    Rollout and L1-TCR feed Landweber and FISTA images. A predictor trained only on
+    the refinement network's output can fit that loss and still emit a blank prior.
+    """
+    return min(0.5, epoch / 10.0)
+
+
 def _set_lr(optimizer, lr):
     for group in optimizer.param_groups:
         group["lr"] = lr
@@ -108,16 +117,18 @@ def _run_prediction_epoch(model_pred, model_refine, loader, optimizer, device, e
     remaining = n_frames - 3
     probability = min(1.0, epoch / 6.0)
     teacher = _teacher_forcing(epoch)
+    solver_prob = _solver_context_prob(epoch)
     total = 0.0
     for batch in loader:
         gt = batch["phantom"].to(device)
         rec = batch["rec"].to(device)
-        if torch.rand(()).item() < 0.2:
-            refine_in = gt[:, :2]
+        use_gt = torch.rand(()).item() < 0.2
+        source = gt if use_gt else rec
+        if torch.rand(()).item() < solver_prob:
+            context = source[:, :2]
         else:
-            refine_in = rec[:, :2]
-        with torch.no_grad():
-            context = model_refine(refine_in)[:, :2]
+            with torch.no_grad():
+                context = model_refine(source[:, :2])[:, :2]
         extra = min(remaining, cap) if cap is not None else remaining
         if torch.rand(()).item() >= probability:
             extra = 0
@@ -142,7 +153,24 @@ def _run_prediction_epoch(model_pred, model_refine, loader, optimizer, device, e
             if step == extra:
                 break
         total += batch_loss
-    return total / max(len(loader), 1), probability, teacher
+    return total / max(len(loader), 1), probability, teacher, solver_prob
+
+
+@torch.no_grad()
+def _landweber_rollout_report(model, loader, device, n_frames):
+    """MSE of a rollout that starts from Landweber, on one training batch."""
+    model.eval()
+    batch = next(iter(loader))
+    gt = batch["phantom"].to(device)
+    context = batch["rec"].to(device)[:, :2]
+    predicted = []
+    for _ in range(n_frames - 2):
+        nxt = model(context)[:, -1]
+        predicted.append(nxt)
+        context = torch.cat((context, nxt.unsqueeze(1)), dim=1)
+    frames = torch.stack(predicted, dim=1)
+    mse = float(torch.nn.functional.mse_loss(frames, gt[:, 2:]))
+    return mse, float(frames.mean()), float(gt[:, 2:].mean())
 
 
 def train_models(phantoms, landweber, device, epochs=20, batch_size=4, seed=42, backbone="transformer"):
@@ -181,15 +209,29 @@ def train_models(phantoms, landweber, device, epochs=20, batch_size=4, seed=42, 
     for epoch in range(epochs):
         lr = _prediction_lr(epoch, epochs, warmup=8, max_lr=3e-5, min_lr=1e-6)
         _set_lr(optimizer, lr)
-        loss, probability, teacher = _run_prediction_epoch(
+        loss, probability, teacher, solver_prob = _run_prediction_epoch(
             model_pred, model_refine, loader, optimizer, device, epoch, n_frames
         )
         pred_loss.append(loss)
         print(
             f"[predict {epoch + 1}/{epochs}] loss={loss:.6f} rollout_prob={probability:.2f} "
-            f"tf={teacher:.2f} lr={lr:.2e}",
+            f"tf={teacher:.2f} solver_ctx={solver_prob:.2f} lr={lr:.2e}",
             flush=True,
         )
         if not np.isfinite(loss):
             raise RuntimeError("Prediction loss is not finite.")
+    rollout_mse, rollout_mean, target_mean = _landweber_rollout_report(
+        model_pred, loader, device, n_frames
+    )
+    print(
+        f"[landweber rollout] mse={rollout_mse:.4f} pred_mean={rollout_mean:.4f} "
+        f"gt_mean={target_mean:.4f}",
+        flush=True,
+    )
+    if rollout_mean < 0.25 * target_mean:
+        print(
+            "[landweber rollout] predictions are much darker than the phantoms. "
+            "The prior is at risk of being ignored by FISTA.",
+            flush=True,
+        )
     return model_refine, model_pred, {"refine": refine_loss, "predict": pred_loss}

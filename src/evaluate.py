@@ -5,7 +5,7 @@ import torch
 from skimage.metrics import peak_signal_noise_ratio, structural_similarity
 
 from src.radon import equispaced_angles, interleaved_angles
-from src.reconstruct import fista, landweber
+from src.reconstruct import fista, landweber, weak_quadratic
 
 
 def _as_torch(array, device):
@@ -64,6 +64,90 @@ def reconstruct_l1_tcr(
         priors.append(prior)
         op = bank.get(interleaved_angles(time, n_angles_dyn, n_dynamic))
         recs.append(fista(op, sino_dyn[:, time - 2], prior, alpha_dyn, fista_iters))
+    return torch.stack(recs, dim=1), torch.stack(priors, dim=1)
+
+
+def _solve_frame(mode, op, measurement, prior, alpha, fista_iters, phi, gamma, phi_norm_sq):
+    if mode == "weak":
+        return weak_quadratic(
+            op, measurement, prior, phi, gamma, fista_iters, phi_norm_sq=phi_norm_sq
+        )
+    if mode == "hybrid":
+        return fista(
+            op,
+            measurement,
+            prior,
+            alpha,
+            fista_iters,
+            phi=phi,
+            gamma=gamma,
+            phi_norm_sq=phi_norm_sq,
+        )
+    return fista(op, measurement, prior, alpha, fista_iters)
+
+
+@torch.no_grad()
+def reconstruct_weak_tcr(
+    model_refine,
+    model_pred,
+    bank,
+    landweber_frames,
+    sino_init,
+    sino_dyn,
+    alpha_init,
+    alpha_dyn,
+    n_angles_init,
+    n_angles_dyn,
+    fista_iters,
+    mode="l1",
+    phi=None,
+    gamma_init=0.0,
+    gamma_dyn=0.0,
+    phi_norm_sq=None,
+):
+    """Algorithm 3 with an optional weak causal penalty in the per-frame solve."""
+    model_refine.eval()
+    model_pred.eval()
+    n_frames = sino_dyn.shape[1] + 2
+    refined = model_refine(landweber_frames.unsqueeze(2))
+    op_init = bank.get(equispaced_angles(n_angles_init))
+    recs = []
+    priors = []
+    for time in range(2):
+        prior = refined[:, time, 0]
+        priors.append(prior)
+        recs.append(
+            _solve_frame(
+                mode,
+                op_init,
+                sino_init[:, time],
+                prior,
+                alpha_init,
+                fista_iters,
+                phi,
+                gamma_init,
+                phi_norm_sq,
+            )
+        )
+    n_dynamic = n_frames - 2
+    for time in range(2, n_frames):
+        context = torch.stack(recs, dim=1).unsqueeze(2)
+        prior = model_pred(context)[:, -1, 0]
+        priors.append(prior)
+        op = bank.get(interleaved_angles(time, n_angles_dyn, n_dynamic))
+        recs.append(
+            _solve_frame(
+                mode,
+                op,
+                sino_dyn[:, time - 2],
+                prior,
+                alpha_dyn,
+                fista_iters,
+                phi,
+                gamma_dyn,
+                phi_norm_sq,
+            )
+        )
     return torch.stack(recs, dim=1), torch.stack(priors, dim=1)
 
 
@@ -226,9 +310,13 @@ def evaluate_split(
 
 
 def save_figure(images, path, n_show=6):
+    import sys
     import matplotlib
 
-    matplotlib.use("Agg")
+    # A notebook that already selected a backend should keep it. The script has not
+    # imported pyplot yet, so it can render without a display.
+    if "matplotlib.pyplot" not in sys.modules:
+        matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
     n_show = min(n_show, images["gt"].shape[0])
