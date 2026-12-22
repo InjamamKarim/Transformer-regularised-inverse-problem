@@ -1,0 +1,179 @@
+Weak-form regularizer ablation on encpatch, seeds 42-46.
+A0 is L1-TCR. A1 is pure weak causal consistency. A2 is L1 plus weak causal consistency.
+Weights are chosen on validation. Means and std are across seeds.
+
+A0
+  tcr_last_psnr: 22.8969 ± 0.1089
+  tcr_last_ssim: 0.5704 ± 0.0101
+  tcr_all_psnr: 24.2981 ± 0.0510
+  tcr_all_ssim: 0.6735 ± 0.0057
+  nrmse: 0.3600 ± 0.0022
+  residual_tcr: 0.2308 ± 0.0007
+  weak_causal: 0.1115 ± 0.0058
+  weak_dynamics: 0.1180 ± 0.0014
+  fd_dynamics: 1.4333 ± 0.0132
+  effective_rank: 3.0054 ± 0.0654
+  temporal_smoothness: 0.0018 ± 0.0000
+
+A1
+  tcr_last_psnr: 20.9534 ± 0.0299
+  tcr_last_ssim: 0.3623 ± 0.0013
+  tcr_all_psnr: 22.3365 ± 0.0192
+  tcr_all_ssim: 0.4601 ± 0.0011
+  nrmse: 0.4549 ± 0.0011
+  residual_tcr: 0.2270 ± 0.0019
+  weak_causal: 0.1548 ± 0.0051
+  weak_dynamics: 0.1712 ± 0.0005
+  fd_dynamics: 1.7690 ± 0.0088
+  effective_rank: 3.6782 ± 0.0399
+  temporal_smoothness: 0.0030 ± 0.0000
+
+A2_r0.01
+  tcr_last_psnr: 22.8969 ± 0.1088
+  tcr_last_ssim: 0.5704 ± 0.0101
+  tcr_all_psnr: 24.2981 ± 0.0510
+  tcr_all_ssim: 0.6735 ± 0.0057
+  nrmse: 0.3600 ± 0.0022
+  residual_tcr: 0.2308 ± 0.0007
+  weak_causal: 0.1115 ± 0.0058
+  weak_dynamics: 0.1180 ± 0.0014
+  fd_dynamics: 1.4333 ± 0.0132
+  effective_rank: 3.0054 ± 0.0654
+  temporal_smoothness: 0.0018 ± 0.0000
+
+A2_r0.1
+  tcr_last_psnr: 22.8969 ± 0.1088
+  tcr_last_ssim: 0.5704 ± 0.0101
+  tcr_all_psnr: 24.2980 ± 0.0510
+  tcr_all_ssim: 0.6735 ± 0.0057
+  nrmse: 0.3600 ± 0.0022
+  residual_tcr: 0.2308 ± 0.0007
+  weak_causal: 0.1115 ± 0.0058
+  weak_dynamics: 0.1180 ± 0.0014
+  fd_dynamics: 1.4332 ± 0.0132
+  effective_rank: 3.0053 ± 0.0654
+  temporal_smoothness: 0.0018 ± 0.0000
+
+A2_r1
+  tcr_last_psnr: 22.8987 ± 0.1093
+  tcr_last_ssim: 0.5706 ± 0.0101
+  tcr_all_psnr: 24.2982 ± 0.0511
+  tcr_all_ssim: 0.6736 ± 0.0057
+  nrmse: 0.3600 ± 0.0022
+  residual_tcr: 0.2309 ± 0.0007
+  weak_causal: 0.1114 ± 0.0058
+  weak_dynamics: 0.1179 ± 0.0014
+  fd_dynamics: 1.4326 ± 0.0135
+  effective_rank: 3.0050 ± 0.0659
+  temporal_smoothness: 0.0018 ± 0.0000
+
+A2_r10
+  tcr_last_psnr: 22.9285 ± 0.0867
+  tcr_last_ssim: 0.5734 ± 0.0085
+  tcr_all_psnr: 24.3127 ± 0.0457
+  tcr_all_ssim: 0.6754 ± 0.0054
+  nrmse: 0.3592 ± 0.0019
+  residual_tcr: 0.2313 ± 0.0007
+  weak_causal: 0.1098 ± 0.0062
+  weak_dynamics: 0.1157 ± 0.0011
+  fd_dynamics: 1.4267 ± 0.0124
+  effective_rank: 2.9966 ± 0.0697
+  temporal_smoothness: 0.0018 ± 0.0000
+
+A2L_f0.01
+  tcr_last_psnr: 23.0205 ± 0.1056
+  tcr_last_ssim: 0.5820 ± 0.0106
+  tcr_all_psnr: 24.3417 ± 0.0496
+  tcr_all_ssim: 0.6797 ± 0.0060
+  nrmse: 0.3578 ± 0.0021
+  residual_tcr: 0.2327 ± 0.0012
+  weak_causal: 0.1066 ± 0.0069
+  weak_dynamics: 0.1102 ± 0.0011
+  fd_dynamics: 1.4144 ± 0.0156
+  effective_rank: 2.9903 ± 0.0689
+  temporal_smoothness: 0.0017 ± 0.0000
+
+A2L_f0.1
+  tcr_last_psnr: 23.0633 ± 0.1417
+  tcr_last_ssim: 0.6104 ± 0.0100
+  tcr_all_psnr: 24.2401 ± 0.0598
+  tcr_all_ssim: 0.6946 ± 0.0055
+  nrmse: 0.3633 ± 0.0027
+  residual_tcr: 0.2541 ± 0.0034
+  weak_causal: 0.0853 ± 0.0067
+  weak_dynamics: 0.0823 ± 0.0019
+  fd_dynamics: 1.3628 ± 0.0265
+  effective_rank: 2.9993 ± 0.0871
+  temporal_smoothness: 0.0017 ± 0.0001
+
+A2L_f1
+  tcr_last_psnr: 20.6555 ± 0.3815
+  tcr_last_ssim: 0.5142 ± 0.0130
+  tcr_all_psnr: 23.2279 ± 0.1378
+  tcr_all_ssim: 0.6766 ± 0.0044
+  nrmse: 0.4236 ± 0.0095
+  residual_tcr: 0.3681 ± 0.0223
+  weak_causal: 0.0389 ± 0.0030
+  weak_dynamics: 0.0644 ± 0.0049
+  fd_dynamics: 1.3531 ± 0.0383
+  effective_rank: 2.8380 ± 0.0888
+  temporal_smoothness: 0.0018 ± 0.0001
+
+A2L_f10
+  tcr_last_psnr: 18.9215 ± 0.3886
+  tcr_last_ssim: 0.4842 ± 0.0311
+  tcr_all_psnr: 22.1235 ± 0.1632
+  tcr_all_ssim: 0.6360 ± 0.0226
+  nrmse: 0.4898 ± 0.0117
+  residual_tcr: 0.5220 ± 0.0641
+  weak_causal: 0.0124 ± 0.0013
+  weak_dynamics: 0.0775 ± 0.0103
+  fd_dynamics: 1.2559 ± 0.1239
+  effective_rank: 2.3068 ± 0.3261
+  temporal_smoothness: 0.0014 ± 0.0004
+
+A2
+  tcr_last_psnr: 22.8969 ± 0.1088
+  tcr_last_ssim: 0.5704 ± 0.0101
+  tcr_all_psnr: 24.2981 ± 0.0510
+  tcr_all_ssim: 0.6735 ± 0.0057
+  nrmse: 0.3600 ± 0.0022
+  residual_tcr: 0.2308 ± 0.0007
+  weak_causal: 0.1115 ± 0.0058
+  weak_dynamics: 0.1180 ± 0.0014
+  fd_dynamics: 1.4333 ± 0.0132
+  effective_rank: 3.0054 ± 0.0654
+  temporal_smoothness: 0.0018 ± 0.0000
+
+Paired versus A0, last-frame scores and residual:
+  A1 tcr_last_psnr: Δ -1.9434 ± 0.1260 Wilcoxon p=0.062 t p=0.000 seeds_up=0/5
+  A1 tcr_last_ssim: Δ -0.2081 ± 0.0096 Wilcoxon p=0.062 t p=0.000 seeds_up=0/5
+  A1 residual_tcr: Δ -0.0038 ± 0.0018 Wilcoxon p=0.062 t p=0.009 seeds_up=0/5
+  A2_r0.01 tcr_last_psnr: Δ +0.0000 ± 0.0000 Wilcoxon p=0.062 t p=0.051 seeds_up=5/5
+  A2_r0.01 tcr_last_ssim: Δ +0.0000 ± 0.0000 Wilcoxon p=0.062 t p=0.002 seeds_up=5/5
+  A2_r0.01 residual_tcr: Δ +0.0000 ± 0.0000 Wilcoxon p=0.062 t p=0.000 seeds_up=5/5
+  A2_r0.1 tcr_last_psnr: Δ +0.0000 ± 0.0000 Wilcoxon p=0.062 t p=0.059 seeds_up=5/5
+  A2_r0.1 tcr_last_ssim: Δ +0.0000 ± 0.0000 Wilcoxon p=0.062 t p=0.002 seeds_up=5/5
+  A2_r0.1 residual_tcr: Δ +0.0000 ± 0.0000 Wilcoxon p=0.062 t p=0.000 seeds_up=5/5
+  A2_r1 tcr_last_psnr: Δ +0.0018 ± 0.0028 Wilcoxon p=0.062 t p=0.211 seeds_up=5/5
+  A2_r1 tcr_last_ssim: Δ +0.0002 ± 0.0003 Wilcoxon p=0.062 t p=0.218 seeds_up=5/5
+  A2_r1 residual_tcr: Δ +0.0001 ± 0.0000 Wilcoxon p=0.062 t p=0.002 seeds_up=5/5
+  A2_r10 tcr_last_psnr: Δ +0.0316 ± 0.0273 Wilcoxon p=0.125 t p=0.061 seeds_up=4/5
+  A2_r10 tcr_last_ssim: Δ +0.0030 ± 0.0019 Wilcoxon p=0.062 t p=0.026 seeds_up=5/5
+  A2_r10 residual_tcr: Δ +0.0006 ± 0.0002 Wilcoxon p=0.062 t p=0.006 seeds_up=5/5
+  A2L_f0.01 tcr_last_psnr: Δ +0.1236 ± 0.0252 Wilcoxon p=0.062 t p=0.000 seeds_up=5/5
+  A2L_f0.01 tcr_last_ssim: Δ +0.0116 ± 0.0019 Wilcoxon p=0.062 t p=0.000 seeds_up=5/5
+  A2L_f0.01 residual_tcr: Δ +0.0019 ± 0.0008 Wilcoxon p=0.062 t p=0.007 seeds_up=5/5
+  A2L_f0.1 tcr_last_psnr: Δ +0.1665 ± 0.1336 Wilcoxon p=0.125 t p=0.050 seeds_up=4/5
+  A2L_f0.1 tcr_last_ssim: Δ +0.0400 ± 0.0093 Wilcoxon p=0.062 t p=0.001 seeds_up=5/5
+  A2L_f0.1 residual_tcr: Δ +0.0234 ± 0.0034 Wilcoxon p=0.062 t p=0.000 seeds_up=5/5
+  A2L_f1 tcr_last_psnr: Δ -2.2414 ± 0.4558 Wilcoxon p=0.062 t p=0.000 seeds_up=0/5
+  A2L_f1 tcr_last_ssim: Δ -0.0562 ± 0.0201 Wilcoxon p=0.062 t p=0.003 seeds_up=0/5
+  A2L_f1 residual_tcr: Δ +0.1373 ± 0.0221 Wilcoxon p=0.062 t p=0.000 seeds_up=5/5
+  A2L_f10 tcr_last_psnr: Δ -3.9754 ± 0.4737 Wilcoxon p=0.062 t p=0.000 seeds_up=0/5
+  A2L_f10 tcr_last_ssim: Δ -0.0862 ± 0.0221 Wilcoxon p=0.062 t p=0.001 seeds_up=0/5
+  A2L_f10 residual_tcr: Δ +0.2912 ± 0.0641 Wilcoxon p=0.062 t p=0.001 seeds_up=5/5
+  A2 tcr_last_psnr: Δ +0.0000 ± 0.0000 Wilcoxon p=0.062 t p=0.051 seeds_up=5/5
+  A2 tcr_last_ssim: Δ +0.0000 ± 0.0000 Wilcoxon p=0.062 t p=0.002 seeds_up=5/5
+  A2 residual_tcr: Δ +0.0000 ± 0.0000 Wilcoxon p=0.062 t p=0.000 seeds_up=5/5
+

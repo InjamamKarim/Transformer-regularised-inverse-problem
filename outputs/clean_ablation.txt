@@ -1,0 +1,94 @@
+Clean ablation on the small split.
+20 epochs, batch 4, seeds 42-46, current trainer.
+Alpha is chosen per run on validation from logspace(-3, 0, 8).
+Means and standard deviations are across seeds. Higher PSNR and SSIM are better.
+Landweber last frame: PSNR 20.18 ± 1.29, SSIM 0.3351 ± 0.0892.
+
+Phase 0: 5-seed baseline
+
+model        params    last PSNR mean±std     last SSIM mean±std     rollout SSIM mean±std    prior residual
+transformer  1007713  22.19 ± 0.94          0.437 ± 0.083         0.290 ± 0.112        0.59
+             scaled paper transformer
+             alpha_init/alpha_dyn by seed: 42:0.001/0.002683, 43:0.001/0.002683, 44:0.001/0.002683, 45:0.001/0.001, 46:0.001/0.002683
+hashdec2     539633   22.62 ± 0.27          0.539 ± 0.023         0.500 ± 0.031        0.50
+             2-layer transformer, hash decoder
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.007197/0.002683, 44:0.007197/0.002683, 45:0.007197/0.002683, 46:0.007197/0.002683
+
+Paired comparison versus transformer across seeds:
+  hashdec2: PSNR Δ +0.42 ± 0.84 (Wilcoxon p=0.438, t p=0.324); SSIM Δ +0.101 ± 0.076 (Wilcoxon p=0.062, t p=0.041)
+
+Phase 10: hash decoder hyperparameters
+
+model        params    last PSNR mean±std     last SSIM mean±std     rollout SSIM mean±std    prior residual
+hashdec2     539633   22.62 ± 0.27          0.539 ± 0.023         0.500 ± 0.031        0.50
+             default hash: 4 levels, base 4, table 2^12, MLP 128, patch 4
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.007197/0.002683, 44:0.007197/0.002683, 45:0.007197/0.002683, 46:0.007197/0.002683
+hash_l3      530669   22.71 ± 0.22          0.561 ± 0.021         0.537 ± 0.045        0.56
+             hash levels 3
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.007197/0.002683, 44:0.002683/0.002683, 45:0.007197/0.002683, 46:0.007197/0.002683
+hash_l5      548597   22.72 ± 0.16          0.565 ± 0.019         0.554 ± 0.026        0.58
+             hash levels 5
+             alpha_init/alpha_dyn by seed: 42:0.002683/0.002683, 43:0.002683/0.002683, 44:0.007197/0.002683, 45:0.007197/0.002683, 46:0.001/0.002683
+hash_t14     637937   22.64 ± 0.16          0.556 ± 0.012         0.543 ± 0.024        0.51
+             hash table 2^14
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.007197/0.002683, 44:0.007197/0.002683, 45:0.007197/0.002683, 46:0.007197/0.002683
+hash_w256    583921   22.72 ± 0.15          0.567 ± 0.015         0.559 ± 0.018        0.55
+             hash MLP width 256
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.007197/0.002683, 44:0.007197/0.002683, 45:0.007197/0.002683, 46:0.007197/0.002683
+hash_b2      539633   22.72 ± 0.14          0.552 ± 0.016         0.514 ± 0.035        0.52
+             hash base resolution 2
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.007197/0.002683, 44:0.007197/0.002683, 45:0.007197/0.002683, 46:0.007197/0.002683
+hash_b8      539633   22.73 ± 0.14          0.553 ± 0.016         0.516 ± 0.036        0.53
+             hash base resolution 8
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.001/0.002683, 44:0.007197/0.002683, 45:0.007197/0.002683, 46:0.007197/0.002683
+hash_p2      490481   22.85 ± 0.25          0.532 ± 0.032         0.472 ± 0.055        0.45
+             patch size 2
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.007197/0.002683, 44:0.007197/0.002683, 45:0.007197/0.002683, 46:0.007197/0.002683
+
+Paired comparison versus hashdec2 across seeds:
+  hash_l3: PSNR Δ +0.10 ± 0.33 (Wilcoxon p=0.625, t p=0.543); SSIM Δ +0.022 ± 0.028 (Wilcoxon p=0.312, t p=0.151)
+  hash_l5: PSNR Δ +0.10 ± 0.31 (Wilcoxon p=0.625, t p=0.503); SSIM Δ +0.026 ± 0.027 (Wilcoxon p=0.125, t p=0.102)
+  hash_t14: PSNR Δ +0.03 ± 0.17 (Wilcoxon p=0.812, t p=0.725); SSIM Δ +0.017 ± 0.015 (Wilcoxon p=0.062, t p=0.067)
+  hash_w256: PSNR Δ +0.10 ± 0.26 (Wilcoxon p=0.438, t p=0.412); SSIM Δ +0.028 ± 0.027 (Wilcoxon p=0.062, t p=0.079)
+  hash_b2: PSNR Δ +0.10 ± 0.37 (Wilcoxon p=0.625, t p=0.561); SSIM Δ +0.013 ± 0.032 (Wilcoxon p=0.438, t p=0.402)
+  hash_b8: PSNR Δ +0.11 ± 0.36 (Wilcoxon p=0.625, t p=0.528); SSIM Δ +0.014 ± 0.032 (Wilcoxon p=0.438, t p=0.388)
+  hash_p2: PSNR Δ +0.23 ± 0.22 (Wilcoxon p=0.062, t p=0.080); SSIM Δ -0.007 ± 0.025 (Wilcoxon p=0.812, t p=0.551)
+
+Phase 3: encoder ablation
+
+model        params    last PSNR mean±std     last SSIM mean±std     rollout SSIM mean±std    prior residual
+hashdec2     539633   22.62 ± 0.27          0.539 ± 0.023         0.500 ± 0.031        0.50
+             3D CNN encoder
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.007197/0.002683, 44:0.007197/0.002683, 45:0.007197/0.002683, 46:0.007197/0.002683
+enc2d        530129   22.77 ± 0.17          0.556 ± 0.015         0.524 ± 0.039        0.47
+             per-frame 2D CNN
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.007197/0.002683, 44:0.007197/0.002683, 45:0.007197/0.002683, 46:0.007197/0.002683
+encpatch     461841   22.90 ± 0.11          0.570 ± 0.010         0.556 ± 0.011        0.41
+             patch embedding only
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.007197/0.002683, 44:0.007197/0.002683, 45:0.007197/0.002683, 46:0.007197/0.002683
+enc2d1d      533233   22.64 ± 0.11          0.532 ± 0.020         0.482 ± 0.081        0.51
+             2D CNN plus causal 1D time mix
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.002683/0.002683, 44:0.002683/0.002683, 45:0.007197/0.002683, 46:0.002683/0.002683
+
+Paired comparison versus hashdec2 across seeds:
+  enc2d: PSNR Δ +0.15 ± 0.33 (Wilcoxon p=0.438, t p=0.348); SSIM Δ +0.017 ± 0.028 (Wilcoxon p=0.438, t p=0.244)
+  encpatch: PSNR Δ +0.28 ± 0.30 (Wilcoxon p=0.125, t p=0.107); SSIM Δ +0.032 ± 0.027 (Wilcoxon p=0.125, t p=0.059)
+  enc2d1d: PSNR Δ +0.03 ± 0.32 (Wilcoxon p=0.625, t p=0.855); SSIM Δ -0.007 ± 0.034 (Wilcoxon p=0.812, t p=0.656)
+
+Phase 6: clean deformable ablation
+
+model        params    last PSNR mean±std     last SSIM mean±std     rollout SSIM mean±std    prior residual
+hashdec2     539633   22.62 ± 0.27          0.539 ± 0.023         0.500 ± 0.031        0.50
+             standard temporal self-attention
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.007197/0.002683, 44:0.007197/0.002683, 45:0.007197/0.002683, 46:0.007197/0.002683
+def_spatial  713137   22.76 ± 0.08          0.543 ± 0.012         0.502 ± 0.023        0.45
+             spatial-only deformable plus 2-layer transformer
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.007197/0.002683, 44:0.007197/0.002683, 45:0.007197/0.002683, 46:0.007197/0.002683
+def_st       489841   22.42 ± 0.11          0.530 ± 0.006         0.493 ± 0.004        0.47
+             2 untied spatio-temporal deformable layers
+             alpha_init/alpha_dyn by seed: 42:0.007197/0.002683, 43:0.007197/0.002683, 44:0.002683/0.002683, 45:0.007197/0.002683, 46:0.007197/0.002683
+
+Paired comparison versus hashdec2 across seeds:
+  def_spatial: PSNR Δ +0.14 ± 0.23 (Wilcoxon p=0.438, t p=0.242); SSIM Δ +0.004 ± 0.017 (Wilcoxon p=0.812, t p=0.623)
+  def_st: PSNR Δ -0.19 ± 0.27 (Wilcoxon p=0.188, t p=0.186); SSIM Δ -0.009 ± 0.025 (Wilcoxon p=0.625, t p=0.480)
+

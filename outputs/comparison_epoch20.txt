@@ -1,0 +1,11 @@
+20-epoch Colab comparison, before the Landweber-context training change.
+Landweber last frame: PSNR 20.18 ± 1.29, SSIM 0.3351 ± 0.0892.
+
+backbone      rollout last PSNR/SSIM    L1-TCR last PSNR/SSIM     residual rollout/prior/L1-TCR
+transformer   5.21 / -0.001             20.02 / 0.321             4.70 / 3.02 / 0.21
+looped        3.84 / 0.014              20.09 / 0.326             5.29 / 3.01 / 0.21
+moe           17.78 / 0.163             22.56 / 0.421             0.73 / 0.52 / 0.24
+ssm           18.21 / 0.171             21.94 / 0.369             0.67 / 0.59 / 0.25
+
+Transformer and looped rollouts were blank, so their L1-TCR stayed on Landweber.
+MoE is the run to continue. SSM is the second result.

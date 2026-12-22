@@ -1,0 +1,24 @@
+backbone=transformer
+Small-scale L1 transformer causality regularization
+alpha_init=0.001000 (val relative L2 on frames 0-1: 0.3401)
+alpha_dyn=0.002683 (val relative L2 on the full sequence: 0.3758)
+final refine loss=0.047810
+final predict loss=0.009696
+
+Landweber
+  all frames  PSNR 22.17 ± 1.21   SSIM 0.4270 ± 0.0740
+  last frame  PSNR 20.18 ± 1.29   SSIM 0.3351 ± 0.0892
+Pure rollout
+  all frames  PSNR 22.08 ± 0.96   SSIM 0.5371 ± 0.0401
+  last frame  PSNR 18.49 ± 1.50   SSIM 0.4358 ± 0.0770
+L1-TCR
+  all frames  PSNR 24.01 ± 1.57   SSIM 0.5845 ± 0.0490
+  last frame  PSNR 23.01 ± 1.87   SSIM 0.5423 ± 0.0643
+
+Mean data residual on the 3-angle frames
+  pure rollout 0.6460
+  TCR prior    0.5658
+  L1-TCR       0.2317
+
+Last-frame L1-TCR beats pure rollout on PSNR and SSIM: yes
+L1-TCR residual is below the prior residual: yes

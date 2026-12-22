@@ -1,0 +1,42 @@
+Ablation on the small split, 20 epochs, batch 4, seed 42, current trainer.
+transformer is the scaled paper architecture. Higher PSNR and SSIM are better.
+Landweber last frame: PSNR 20.18 ± 1.29, SSIM 0.3351 ± 0.0892.
+
+backbone      params    L1-TCR last PSNR/SSIM    all-frame PSNR/SSIM    rollout last PSNR/SSIM
+transformer  1007713  23.01 / 0.542             24.01 / 0.585            18.49 / 0.436
+             scaled paper transformer
+stdeform     633693   22.78 / 0.567             24.26 / 0.676            19.24 / 0.558
+             Ideas 2+3+4+5, hash decoder
+hashdec      737905   22.96 / 0.589             24.14 / 0.630            18.20 / 0.568
+             Idea 5 only: paper transformer, hash decoder
+st_unetr     903501   23.07 / 0.458             24.03 / 0.504            19.41 / 0.292
+             Ideas 2+3+4, UNETR decoder
+st_conv      663501   24.04 / 0.802             24.70 / 0.778            15.08 / 0.476
+             Ideas 2+3+4, small conv decoder
+st_noexpert  238545   22.58 / 0.564             24.13 / 0.677            19.54 / 0.587
+             Ideas 2+3+5, one feed-forward map
+st_noloop    633693   22.74 / 0.508             24.13 / 0.632            19.48 / 0.411
+             Ideas 2+4+5, one pass
+hashdec2     539633   23.09 / 0.572             24.22 / 0.668            18.54 / 0.516
+             Idea 5, two transformer layers
+hashdec1     341361   22.51 / 0.531             24.02 / 0.634            18.82 / 0.481
+             Idea 5, one transformer layer
+loophash     341873   22.80 / 0.532             24.16 / 0.626            19.38 / 0.464
+             Ideas 3+5: looped transformer, hash decoder
+
+Change versus the scaled paper transformer, last-frame L1-TCR:
+  stdeform     PSNR -0.23 dB   SSIM +0.025   params 0.63x
+  hashdec      PSNR -0.05 dB   SSIM +0.046   params 0.73x
+  st_unetr     PSNR +0.06 dB   SSIM -0.085   params 0.90x
+  st_conv      PSNR +1.03 dB   SSIM +0.259   params 0.66x
+  st_noexpert  PSNR -0.43 dB   SSIM +0.022   params 0.24x
+  st_noloop    PSNR -0.28 dB   SSIM -0.034   params 0.63x
+  hashdec2     PSNR +0.08 dB   SSIM +0.030   params 0.54x
+  hashdec1     PSNR -0.50 dB   SSIM -0.011   params 0.34x
+  loophash     PSNR -0.21 dB   SSIM -0.010   params 0.34x
+
+st_conv is invalid: the predictor was blank (pred_mean=0, prior residual 1.49).
+The 24 dB L1-TCR is FISTA with a zero prior, not a working architecture.
+See docs/ablation_report.md for the component-by-component findings.
+Recommended next model: hashdec2 (Idea 5, two transformer layers).
+SSIM pick: hashdec. Tiny pick: st_noexpert.

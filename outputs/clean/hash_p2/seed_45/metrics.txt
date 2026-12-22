@@ -1,0 +1,25 @@
+backbone=hash_p2
+seed=45
+Small-scale L1 transformer causality regularization
+alpha_init=0.007197 (val relative L2 on frames 0-1: 0.2832)
+alpha_dyn=0.002683 (val relative L2 on the full sequence: 0.3762)
+final refine loss=0.002811
+final predict loss=0.009541
+
+Landweber
+  all frames  PSNR 22.17 ± 1.21   SSIM 0.4270 ± 0.0740
+  last frame  PSNR 20.18 ± 1.29   SSIM 0.3351 ± 0.0892
+Pure rollout
+  all frames  PSNR 22.88 ± 1.45   SSIM 0.5377 ± 0.0713
+  last frame  PSNR 19.57 ± 2.40   SSIM 0.3758 ± 0.1273
+L1-TCR
+  all frames  PSNR 24.29 ± 1.46   SSIM 0.6329 ± 0.0399
+  last frame  PSNR 22.64 ± 1.57   SSIM 0.4791 ± 0.0578
+
+Mean data residual on the 3-angle frames
+  pure rollout 0.4898
+  TCR prior    0.4549
+  L1-TCR       0.2328
+
+Last-frame L1-TCR beats pure rollout on PSNR and SSIM: yes
+L1-TCR residual is below the prior residual: yes

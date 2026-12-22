@@ -1,0 +1,15 @@
+20-epoch comparison under the current trainer (solver-context schedule).
+transformer is the small-scale official architecture: width 128, 4 heads, 3 layers.
+All three were trained for 20 epochs, batch 4, seed 42, on the same small split.
+The earlier Colab MoE last frame 22.56 ± 1.36 dB / SSIM 0.4207 ± 0.0673
+is a reference only: that predictor was trained without Landweber context.
+Landweber last frame: PSNR 20.18 ± 1.29, SSIM 0.3351 ± 0.0892.
+
+backbone     params    rollout last PSNR/SSIM    L1-TCR last PSNR/SSIM     residual rollout/prior/L1-TCR
+transformer  1007713  18.49 / 0.436          23.01 / 0.542             0.65 / 0.57 / 0.23
+moe          1405165  18.82 / 0.270          22.62 / 0.436             0.65 / 0.56 / 0.24
+stdeform     633693   19.24 / 0.558          22.78 / 0.567             0.51 / 0.42 / 0.23
+
+Highest last-frame L1-TCR SSIM on this split: stdeform (22.78 dB / 0.567).
+stdeform vs scaled paper transformer: PSNR 22.78 vs 23.01, SSIM 0.567 vs 0.542.
+Reference only, unmatched Colab MoE: 22.56 dB / 0.421.

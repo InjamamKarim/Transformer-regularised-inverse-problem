@@ -1,0 +1,65 @@
+Weak dynamics ablation on encpatch, seeds 42-46.
+
+A3_f0.01
+  tcr_last_psnr: 23.0054 ± 0.0953
+  tcr_last_ssim: 0.5804 ± 0.0098
+  nrmse: 0.3579 ± 0.0018
+  residual_tcr: 0.2325 ± 0.0011
+  weak_dynamics: 0.1099 ± 0.0010
+  fd_dynamics: 1.4115 ± 0.0129
+  effective_rank: 2.9935 ± 0.0641
+
+A5_f0.01
+  tcr_last_psnr: 23.0697 ± 0.0822
+  tcr_last_ssim: 0.5899 ± 0.0086
+  nrmse: 0.3568 ± 0.0020
+  residual_tcr: 0.2346 ± 0.0010
+  weak_dynamics: 0.1042 ± 0.0010
+  fd_dynamics: 1.3982 ± 0.0188
+  effective_rank: 2.9873 ± 0.0698
+
+A3_f0.1
+  tcr_last_psnr: 23.0720 ± 0.0952
+  tcr_last_ssim: 0.6057 ± 0.0067
+  nrmse: 0.3625 ± 0.0019
+  residual_tcr: 0.2502 ± 0.0009
+  weak_dynamics: 0.0800 ± 0.0009
+  fd_dynamics: 1.3524 ± 0.0363
+  effective_rank: 3.0782 ± 0.0817
+
+A5_f0.1
+  tcr_last_psnr: 23.0685 ± 0.1197
+  tcr_last_ssim: 0.6062 ± 0.0079
+  nrmse: 0.3626 ± 0.0023
+  residual_tcr: 0.2523 ± 0.0011
+  weak_dynamics: 0.0781 ± 0.0008
+  fd_dynamics: 1.3330 ± 0.0420
+  effective_rank: 3.0775 ± 0.0874
+
+A3_f1
+  tcr_last_psnr: 21.0335 ± 0.0782
+  tcr_last_ssim: 0.5247 ± 0.0032
+  nrmse: 0.4219 ± 0.0019
+  residual_tcr: 0.3370 ± 0.0014
+  weak_dynamics: 0.0405 ± 0.0006
+  fd_dynamics: 1.3615 ± 0.0440
+  effective_rank: 3.5731 ± 0.0403
+
+A5_f1
+  tcr_last_psnr: 21.0871 ± 0.0316
+  tcr_last_ssim: 0.5341 ± 0.0050
+  nrmse: 0.4264 ± 0.0012
+  residual_tcr: 0.3429 ± 0.0016
+  weak_dynamics: 0.0369 ± 0.0002
+  fd_dynamics: 1.3331 ± 0.0343
+  effective_rank: 3.6355 ± 0.0323
+
+A4
+  tcr_last_psnr: 22.8969 ± 0.1089
+  tcr_last_ssim: 0.5704 ± 0.0101
+  nrmse: 0.3600 ± 0.0022
+  residual_tcr: 0.2308 ± 0.0007
+  weak_dynamics: 0.1180 ± 0.0014
+  fd_dynamics: 1.4333 ± 0.0132
+  effective_rank: 3.0054 ± 0.0654
+

@@ -1,0 +1,852 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "phases": {
+    "Phase 0: 5-seed baseline": [
+      {
+        "name": "transformer",
+        "label": "scaled paper transformer",
+        "params": 1007713,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.001,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.001,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.001,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.001,
+            "alpha_dyn": 0.001
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.001,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.192408458194357,
+        "tcr_last_psnr_std": 0.9405695076916363,
+        "tcr_last_ssim": 0.4373607804904001,
+        "tcr_last_ssim_std": 0.08258843328693202,
+        "tcr_all_psnr": 23.44491481717595,
+        "tcr_all_psnr_std": 0.7003293840625903,
+        "tcr_all_ssim": 0.5130122402024577,
+        "tcr_all_ssim_std": 0.060470582994200155,
+        "rollout_last_psnr": 18.55883419269785,
+        "rollout_last_psnr_std": 0.3973190369007281,
+        "rollout_last_ssim": 0.29003192329942273,
+        "rollout_last_ssim_std": 0.11164994852658242,
+        "residual_prior": 0.589191448688507,
+        "residual_prior_std": 0.08102690009570439,
+        "residual_tcr": 0.23438875377178192,
+        "residual_tcr_std": 0.01527678752720114
+      },
+      {
+        "name": "hashdec2",
+        "label": "2-layer transformer, hash decoder",
+        "params": 539633,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.616545689487833,
+        "tcr_last_psnr_std": 0.27178239064102616,
+        "tcr_last_ssim": 0.538835993893702,
+        "tcr_last_ssim_std": 0.023473030144585807,
+        "tcr_all_psnr": 23.994469265094178,
+        "tcr_all_psnr_std": 0.1323355603053506,
+        "tcr_all_ssim": 0.645590373878982,
+        "tcr_all_ssim_std": 0.0135858470218251,
+        "rollout_last_psnr": 19.024186980951377,
+        "rollout_last_psnr_std": 0.28894456707257155,
+        "rollout_last_ssim": 0.50005924950723,
+        "rollout_last_ssim_std": 0.030687919485743103,
+        "residual_prior": 0.4967908799648285,
+        "residual_prior_std": 0.029599133920343596,
+        "residual_tcr": 0.23188185095787048,
+        "residual_tcr_std": 0.002959546391432877
+      }
+    ],
+    "Phase 10: hash decoder hyperparameters": [
+      {
+        "name": "hashdec2",
+        "label": "default hash: 4 levels, base 4, table 2^12, MLP 128, patch 4",
+        "params": 539633,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.616545689487833,
+        "tcr_last_psnr_std": 0.27178239064102616,
+        "tcr_last_ssim": 0.538835993893702,
+        "tcr_last_ssim_std": 0.023473030144585807,
+        "tcr_all_psnr": 23.994469265094178,
+        "tcr_all_psnr_std": 0.1323355603053506,
+        "tcr_all_ssim": 0.645590373878982,
+        "tcr_all_ssim_std": 0.0135858470218251,
+        "rollout_last_psnr": 19.024186980951377,
+        "rollout_last_psnr_std": 0.28894456707257155,
+        "rollout_last_ssim": 0.50005924950723,
+        "rollout_last_ssim_std": 0.030687919485743103,
+        "residual_prior": 0.4967908799648285,
+        "residual_prior_std": 0.029599133920343596,
+        "residual_tcr": 0.23188185095787048,
+        "residual_tcr_std": 0.002959546391432877
+      },
+      {
+        "name": "hash_l3",
+        "label": "hash levels 3",
+        "params": 530669,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0026826957952797246,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.714552926754493,
+        "tcr_last_psnr_std": 0.2178499754730349,
+        "tcr_last_ssim": 0.5609160636931092,
+        "tcr_last_ssim_std": 0.021370373733499638,
+        "tcr_all_psnr": 24.041363337979735,
+        "tcr_all_psnr_std": 0.14160650888307683,
+        "tcr_all_ssim": 0.6536578050420399,
+        "tcr_all_ssim_std": 0.030883097269762922,
+        "rollout_last_psnr": 18.74628888020691,
+        "rollout_last_psnr_std": 0.22504103007186613,
+        "rollout_last_ssim": 0.5371553537401946,
+        "rollout_last_ssim_std": 0.04453028785982642,
+        "residual_prior": 0.5562941074371338,
+        "residual_prior_std": 0.05919972801170456,
+        "residual_tcr": 0.23323887288570405,
+        "residual_tcr_std": 0.001978825763526097
+      },
+      {
+        "name": "hash_l5",
+        "label": "hash levels 5",
+        "params": 548597,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0026826957952797246,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0026826957952797246,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.001,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.718175028477628,
+        "tcr_last_psnr_std": 0.15757039687153054,
+        "tcr_last_ssim": 0.5646948741597503,
+        "tcr_last_ssim_std": 0.018549274269555955,
+        "tcr_all_psnr": 24.007380638937512,
+        "tcr_all_psnr_std": 0.08314103418376012,
+        "tcr_all_ssim": 0.6404606564387099,
+        "tcr_all_ssim_std": 0.024480923609270597,
+        "rollout_last_psnr": 18.82909244592894,
+        "rollout_last_psnr_std": 0.33020246902102096,
+        "rollout_last_ssim": 0.5535769159029857,
+        "rollout_last_ssim_std": 0.02642070131362344,
+        "residual_prior": 0.5814163088798523,
+        "residual_prior_std": 0.10750440676967735,
+        "residual_tcr": 0.23076754212379455,
+        "residual_tcr_std": 0.0014558922573444481
+      },
+      {
+        "name": "hash_t14",
+        "label": "hash table 2^14",
+        "params": 637937,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.64469950065635,
+        "tcr_last_psnr_std": 0.16029259153915476,
+        "tcr_last_ssim": 0.5558063540688062,
+        "tcr_last_ssim_std": 0.01227656848421587,
+        "tcr_all_psnr": 24.050082230434292,
+        "tcr_all_psnr_std": 0.08071269046988244,
+        "tcr_all_ssim": 0.6544984245420127,
+        "tcr_all_ssim_std": 0.004709626154372023,
+        "rollout_last_psnr": 19.048340972863024,
+        "rollout_last_psnr_std": 0.1146169532521723,
+        "rollout_last_ssim": 0.5431863414776824,
+        "rollout_last_ssim_std": 0.024316831001224632,
+        "residual_prior": 0.5110175311565399,
+        "residual_prior_std": 0.030509593684508996,
+        "residual_tcr": 0.23266767263412474,
+        "residual_tcr_std": 0.0010030912878544232
+      },
+      {
+        "name": "hash_w256",
+        "label": "hash MLP width 256",
+        "params": 583921,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.7214529793142,
+        "tcr_last_psnr_std": 0.1508786725456158,
+        "tcr_last_ssim": 0.567121637773641,
+        "tcr_last_ssim_std": 0.014592502725041171,
+        "tcr_all_psnr": 24.102814388284905,
+        "tcr_all_psnr_std": 0.07938989569252515,
+        "tcr_all_ssim": 0.6572215908133237,
+        "tcr_all_ssim_std": 0.028828880314993206,
+        "rollout_last_psnr": 18.863633229584423,
+        "rollout_last_psnr_std": 0.28289912175811915,
+        "rollout_last_ssim": 0.5594923392236942,
+        "rollout_last_ssim_std": 0.017603263493049984,
+        "residual_prior": 0.5475918889045716,
+        "residual_prior_std": 0.05510224248143415,
+        "residual_tcr": 0.23167648017406464,
+        "residual_tcr_std": 0.0013132958093465931
+      },
+      {
+        "name": "hash_b2",
+        "label": "hash base resolution 2",
+        "params": 539633,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.720333427934712,
+        "tcr_last_psnr_std": 0.1411524121643683,
+        "tcr_last_ssim": 0.5522108321857842,
+        "tcr_last_ssim_std": 0.0155557537435112,
+        "tcr_all_psnr": 24.044846380992993,
+        "tcr_all_psnr_std": 0.04018853130988204,
+        "tcr_all_ssim": 0.642768014610613,
+        "tcr_all_ssim_std": 0.03727236572922741,
+        "rollout_last_psnr": 18.843928553021588,
+        "rollout_last_psnr_std": 0.42063097043201847,
+        "rollout_last_ssim": 0.5141993551454676,
+        "rollout_last_ssim_std": 0.0345853224978337,
+        "residual_prior": 0.5240194201469421,
+        "residual_prior_std": 0.05562193841313369,
+        "residual_tcr": 0.23252412378787995,
+        "residual_tcr_std": 0.0011564924875134169
+      },
+      {
+        "name": "hash_b8",
+        "label": "hash base resolution 8",
+        "params": 539633,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.001,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.72674303007497,
+        "tcr_last_psnr_std": 0.1352664615057745,
+        "tcr_last_ssim": 0.5526471335845081,
+        "tcr_last_ssim_std": 0.015679762555901353,
+        "tcr_all_psnr": 24.030270201872696,
+        "tcr_all_psnr_std": 0.07723565233041582,
+        "tcr_all_ssim": 0.6461579848558519,
+        "tcr_all_ssim_std": 0.03069423124811807,
+        "rollout_last_psnr": 18.849521269408996,
+        "rollout_last_psnr_std": 0.4172126116745437,
+        "rollout_last_ssim": 0.5155485702116769,
+        "rollout_last_ssim_std": 0.03602291039499256,
+        "residual_prior": 0.5290388524532318,
+        "residual_prior_std": 0.06434181437273512,
+        "residual_tcr": 0.2323824018239975,
+        "residual_tcr_std": 0.0012777915565857106
+      },
+      {
+        "name": "hash_p2",
+        "label": "patch size 2",
+        "params": 490481,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.84667829112752,
+        "tcr_last_psnr_std": 0.25148486601719067,
+        "tcr_last_ssim": 0.5315032891873671,
+        "tcr_last_ssim_std": 0.03201436104129201,
+        "tcr_all_psnr": 24.359575345397342,
+        "tcr_all_psnr_std": 0.15935765923434525,
+        "tcr_all_ssim": 0.6577302068034101,
+        "tcr_all_ssim_std": 0.015306043801342845,
+        "rollout_last_psnr": 19.35527610253987,
+        "rollout_last_psnr_std": 0.3455768118629918,
+        "rollout_last_ssim": 0.4722081919329796,
+        "rollout_last_ssim_std": 0.054527085834692804,
+        "residual_prior": 0.4507890045642853,
+        "residual_prior_std": 0.017821065858780814,
+        "residual_tcr": 0.23213090896606445,
+        "residual_tcr_std": 0.0013783273111501167
+      }
+    ],
+    "Phase 3: encoder ablation": [
+      {
+        "name": "hashdec2",
+        "label": "3D CNN encoder",
+        "params": 539633,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.616545689487833,
+        "tcr_last_psnr_std": 0.27178239064102616,
+        "tcr_last_ssim": 0.538835993893702,
+        "tcr_last_ssim_std": 0.023473030144585807,
+        "tcr_all_psnr": 23.994469265094178,
+        "tcr_all_psnr_std": 0.1323355603053506,
+        "tcr_all_ssim": 0.645590373878982,
+        "tcr_all_ssim_std": 0.0135858470218251,
+        "rollout_last_psnr": 19.024186980951377,
+        "rollout_last_psnr_std": 0.28894456707257155,
+        "rollout_last_ssim": 0.50005924950723,
+        "rollout_last_ssim_std": 0.030687919485743103,
+        "residual_prior": 0.4967908799648285,
+        "residual_prior_std": 0.029599133920343596,
+        "residual_tcr": 0.23188185095787048,
+        "residual_tcr_std": 0.002959546391432877
+      },
+      {
+        "name": "enc2d",
+        "label": "per-frame 2D CNN",
+        "params": 530129,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.77148944142452,
+        "tcr_last_psnr_std": 0.1717079135709949,
+        "tcr_last_ssim": 0.5559795565321652,
+        "tcr_last_ssim_std": 0.014729379668027292,
+        "tcr_all_psnr": 24.07604213093145,
+        "tcr_all_psnr_std": 0.07327052685656472,
+        "tcr_all_ssim": 0.6570767982834719,
+        "tcr_all_ssim_std": 0.006010971094276491,
+        "rollout_last_psnr": 18.89743981267288,
+        "rollout_last_psnr_std": 0.6781223604139154,
+        "rollout_last_ssim": 0.5237291916214305,
+        "rollout_last_ssim_std": 0.03881580015566911,
+        "residual_prior": 0.46516063809394836,
+        "residual_prior_std": 0.08494938902300422,
+        "residual_tcr": 0.23192046582698822,
+        "residual_tcr_std": 0.0026356662202870413
+      },
+      {
+        "name": "encpatch",
+        "label": "patch embedding only",
+        "params": 461841,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.896878138892305,
+        "tcr_last_psnr_std": 0.10885144483282881,
+        "tcr_last_ssim": 0.5704000642756939,
+        "tcr_last_ssim_std": 0.01008915908158188,
+        "tcr_all_psnr": 24.2980610034276,
+        "tcr_all_psnr_std": 0.050968488077329496,
+        "tcr_all_ssim": 0.673470106464088,
+        "tcr_all_ssim_std": 0.005659177429881708,
+        "rollout_last_psnr": 19.354691430697606,
+        "rollout_last_psnr_std": 0.30730905617132553,
+        "rollout_last_ssim": 0.556143189132246,
+        "rollout_last_ssim_std": 0.010649976181080255,
+        "residual_prior": 0.410459166765213,
+        "residual_prior_std": 0.018606985082851742,
+        "residual_tcr": 0.2307929128408432,
+        "residual_tcr_std": 0.0006941991885501579
+      },
+      {
+        "name": "enc2d1d",
+        "label": "2D CNN plus causal 1D time mix",
+        "params": 533233,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0026826957952797246,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0026826957952797246,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0026826957952797246,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.644568503254526,
+        "tcr_last_psnr_std": 0.10849099697491034,
+        "tcr_last_ssim": 0.531584471688868,
+        "tcr_last_ssim_std": 0.02036903974671132,
+        "tcr_all_psnr": 23.886010555044617,
+        "tcr_all_psnr_std": 0.19544204281603728,
+        "tcr_all_ssim": 0.6059938645608731,
+        "tcr_all_ssim_std": 0.04362214802146642,
+        "rollout_last_psnr": 19.139796330449432,
+        "rollout_last_psnr_std": 0.556801354867032,
+        "rollout_last_ssim": 0.4824250796266412,
+        "rollout_last_ssim_std": 0.08082077728684205,
+        "residual_prior": 0.5139402031898499,
+        "residual_prior_std": 0.06120018778701875,
+        "residual_tcr": 0.23256389498710633,
+        "residual_tcr_std": 0.0054401823827923464
+      }
+    ],
+    "Phase 6: clean deformable ablation": [
+      {
+        "name": "hashdec2",
+        "label": "standard temporal self-attention",
+        "params": 539633,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.616545689487833,
+        "tcr_last_psnr_std": 0.27178239064102616,
+        "tcr_last_ssim": 0.538835993893702,
+        "tcr_last_ssim_std": 0.023473030144585807,
+        "tcr_all_psnr": 23.994469265094178,
+        "tcr_all_psnr_std": 0.1323355603053506,
+        "tcr_all_ssim": 0.645590373878982,
+        "tcr_all_ssim_std": 0.0135858470218251,
+        "rollout_last_psnr": 19.024186980951377,
+        "rollout_last_psnr_std": 0.28894456707257155,
+        "rollout_last_ssim": 0.50005924950723,
+        "rollout_last_ssim_std": 0.030687919485743103,
+        "residual_prior": 0.4967908799648285,
+        "residual_prior_std": 0.029599133920343596,
+        "residual_tcr": 0.23188185095787048,
+        "residual_tcr_std": 0.002959546391432877
+      },
+      {
+        "name": "def_spatial",
+        "label": "spatial-only deformable plus 2-layer transformer",
+        "params": 713137,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.760276047201483,
+        "tcr_last_psnr_std": 0.08054134382192212,
+        "tcr_last_ssim": 0.5429710240594992,
+        "tcr_last_ssim_std": 0.012432968836141966,
+        "tcr_all_psnr": 24.08005897640033,
+        "tcr_all_psnr_std": 0.06173502343066932,
+        "tcr_all_ssim": 0.6555224672842643,
+        "tcr_all_ssim_std": 0.008667969987263435,
+        "rollout_last_psnr": 19.321134562120005,
+        "rollout_last_psnr_std": 0.12078671343832828,
+        "rollout_last_ssim": 0.5024532212181605,
+        "rollout_last_ssim_std": 0.0226932401713473,
+        "residual_prior": 0.45198093056678773,
+        "residual_prior_std": 0.01665022737473999,
+        "residual_tcr": 0.23218273222446442,
+        "residual_tcr_std": 0.0009263504003263623
+      },
+      {
+        "name": "def_st",
+        "label": "2 untied spatio-temporal deformable layers",
+        "params": 489841,
+        "n_seeds": 5,
+        "alphas": [
+          {
+            "seed": 42,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 43,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 44,
+            "alpha_init": 0.0026826957952797246,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 45,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          },
+          {
+            "seed": 46,
+            "alpha_init": 0.0071968567300115215,
+            "alpha_dyn": 0.0026826957952797246
+          }
+        ],
+        "tcr_last_psnr": 22.424016362415568,
+        "tcr_last_psnr_std": 0.1149782517692536,
+        "tcr_last_ssim": 0.5302108387390914,
+        "tcr_last_ssim_std": 0.00584712799125686,
+        "tcr_all_psnr": 23.92436898434594,
+        "tcr_all_psnr_std": 0.07310804425088452,
+        "tcr_all_ssim": 0.6419301315426548,
+        "tcr_all_ssim_std": 0.024570290590450596,
+        "rollout_last_psnr": 18.97199117474283,
+        "rollout_last_psnr_std": 0.14562767234033394,
+        "rollout_last_ssim": 0.49320697623490534,
+        "rollout_last_ssim_std": 0.0038771814398603586,
+        "residual_prior": 0.4665778338909149,
+        "residual_prior_std": 0.021052459183861887,
+        "residual_tcr": 0.2337348997592926,
+        "residual_tcr_std": 0.0014505483949963996
+      }
+    ]
+  }
+}
